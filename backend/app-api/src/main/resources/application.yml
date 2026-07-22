@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: fire-search-api
+  datasource:
+    url: ${FIRE_SEARCH_DB_URL:jdbc:postgresql://localhost:5432/fire_search}
+    username: ${FIRE_SEARCH_DB_USERNAME:fire_search}
+    password: ${FIRE_SEARCH_DB_PASSWORD:fire_search}
+  flyway:
+    enabled: true
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+fire-search:
+  security:
+    dev-api-key: ${FIRE_SEARCH_DEV_API_KEY:dev-fire-search-key}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
